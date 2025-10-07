@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resident Contribution Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.3.2/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pivottable@2.23.0/dist/pivot.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pivottable@2.23.0/dist/pivot.min.css">
+</head>
+<body>
+  <h2>Resident Contribution Dashboard</h2>
+  <div id="output"></div>
+
+  <script>
+    Papa.parse("residents_data.csv", {
+      download: true,
+      header: true,
+      complete: function(results) {
+        $("#output").pivotUI(results.data, {
+          rows: ["Resident Id"],
+          cols: ["Quarter"],
+          aggregatorName: "Sum",
+          vals: ["Amount"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
